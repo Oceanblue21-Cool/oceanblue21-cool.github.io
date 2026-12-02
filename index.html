@@ -1,21 +1,915 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Junhong Chen</title>
-  <style>
-    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
-    h1 { color: #1e407c; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assist Flow | CoolBot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f8fa;
+            color: #142b3e;
+            line-height: 1.7;
+        }
+
+        /* Navigation Bar */
+
+        header {
+            background-color: white;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #117c89;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #142b3e;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #117c89;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #e6a13d;
+            outline-offset: 5px;
+        }
+
+        /* Home Section */
+
+        .hero {
+            background: linear-gradient(120deg, #102b40, #117c89);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 64px);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 700px;
+            margin: 20px auto;
+        }
+
+        .version {
+            border: 1px solid #ffffff80;
+            border-radius: 30px;
+            padding: 7px 18px;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #117c89;
+            color: white;
+            padding: 12px 25px;
+            margin: 10px 5px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background-color: #095966;
+        }
+
+        .hero .button {
+            background-color: white;
+            color: #142b3e;
+        }
+
+        /* General Sections */
+
+        section {
+            padding: 65px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #526575;
+            max-width: 750px;
+            margin: 0 auto 35px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background-color: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px #0000000c;
+            border: 1px solid #e1e8ec;
+        }
+
+        .card h3 {
+            color: #117c89;
+            font-size: 23px;
+            margin-top: 0;
+        }
+
+        .white-section {
+            background-color: white;
+        }
+
+        /* Product Section */
+
+        .product {
+            border-top: 5px solid #117c89;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-icon {
+            font-size: 40px;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: bold;
+            color: #142b3e;
+            margin: auto 0 0;
+            padding-top: 20px;
+        }
+
+        .price-note {
+            color: #526575;
+            font-size: 14px;
+        }
+
+        .status {
+            background-color: #e6f0f2;
+            color: #28545d;
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 5px;
+            display: inline-block;
+            align-self: flex-start;
+            margin-top: 15px;
+        }
+
+        .placeholder {
+            background-color: #edf2f5;
+            border: 2px dashed #a9bdc7;
+            border-radius: 8px;
+            min-height: 170px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            color: #526575;
+            margin: 15px 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* AI Assistant Section */
+
+        .assistant {
+            background-color: #142b3e;
+            color: white;
+        }
+
+        .assistant .subtitle {
+            color: #d5e2e9;
+        }
+
+        .assistant-panel {
+            background-color: white;
+            color: #142b3e;
+            max-width: 850px;
+            padding: 35px;
+            border-radius: 12px;
+            margin: auto;
+        }
+
+        .message {
+            background-color: #edf5f6;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .questions {
+            padding-left: 20px;
+        }
+
+        /* Software Demo */
+
+        .terminal {
+            background-color: #101c28;
+            color: #d6f5e7;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 700px;
+            margin: 30px auto;
+            box-shadow: 0 5px 20px #00000020;
+        }
+
+        .terminal-title {
+            color: #a9c1cf;
+            border-bottom: 1px solid #415260;
+            padding-bottom: 12px;
+        }
+
+        pre {
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* Contact Section */
+
+        .contact {
+            background-color: #eaf1f4;
+        }
+
+        .contact-box {
+            max-width: 850px;
+            margin: auto;
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            background-color: #102b40;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        .note {
+            font-size: 14px;
+            color: #526575;
+        }
+
+        /* Mobile Layout */
+
+        @media (max-width: 600px) {
+            header {
+                position: static;
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 65px 20px;
+            }
+
+            section {
+                padding: 40px 5%;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .assistant-panel {
+                padding: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <h1>Hi, I'm Junhong</h1>
-  <p>Cool</p>
-  <p>I'm interested in sleeping</p>
-  <p><a href="https://github.com/Oceanblue21-Cool">My GitHub</a></p>
-  
-  <h1>Hi, I'm Junhong</h1>
-  <p>Cool</p>
-  <p>I'm interested in sleeping</p>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <div class="logo">
+            &gt;_ Assist Flow
+
+            <!-- Replace the text above with your logo later:
+            <img src="logo.png" alt="Assist Flow company logo"
+                 width="200">
+            -->
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#ai">AI Assistant</a>
+            <a href="#demo">Software Demo</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- 1. Home Section -->
+
+        <section class="hero" id="home">
+
+            <span class="version">
+                CoolBot Version 3 | In Development
+            </span>
+
+            <h1>Meet CoolBot</h1>
+
+            <h2>Why Use Five Apps When One Can Help?</h2>
+
+            <p>
+                CoolBot is a C++ virtual assistant designed to help
+                users study, plan, perform calculations, and solve
+                everyday problems in one application.
+            </p>
+
+            <a href="#products" class="button">
+                Explore Our Products
+            </a>
+
+            <a href="#demo" class="button">
+                View Software Demo
+            </a>
+
+        </section>
+
+        <!-- Company Introduction -->
+
+        <section>
+
+            <h2 class="section-title">About Assist Flow</h2>
+
+            <p class="subtitle">
+                Assist Flow is a student-created software company
+                focused on developing simple, useful, and affordable
+                software for students and everyday users.
+            </p>
+
+            <div class="grid">
+
+                <article class="card">
+                    <h3>Our Mission</h3>
+                    <p>
+                        Our mission is to make everyday tasks easier
+                        by combining useful tools into simple and
+                        accessible software.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Our Vision</h3>
+                    <p>
+                        Our vision is to develop software that helps
+                        people improve their productivity, learning,
+                        and daily lives.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Our Solution</h3>
+                    <p>
+                        Instead of switching between different
+                        applications, users can access multiple tools
+                        through CoolBot's interactive menu.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- 2. Software Products -->
+
+        <section class="white-section" id="products">
+
+            <h2 class="section-title">Our Software Products</h2>
+
+            <p class="subtitle">
+                Three software products designed to solve different
+                everyday problems.
+            </p>
+
+            <div class="grid">
+
+                <!-- Product 1 -->
+
+                <article class="card product">
+
+                    <div class="product-icon" aria-hidden="true">
+                        &#9825;
+                    </div>
+
+                    <h3>CoolBot Wellness</h3>
+
+                    <p>
+                        A wellness assistant designed to help users
+                        understand their daily habits and improve
+                        their personal well-being.
+                    </p>
+
+                    <div class="placeholder">
+                        Wellness software screenshot coming soon
+                    </div>
+
+                    <!-- Add your screenshot later:
+                    <img src="wellness.png"
+                         alt="CoolBot Wellness program demonstration">
+                    -->
+
+                    <strong>Main Features</strong>
+
+                    <ul>
+                        <li>Sleep quality questionnaire</li>
+                        <li>Basic healthy habit information</li>
+                        <li>Daily mood check-ins</li>
+                        <li>Self-care activity suggestions</li>
+                    </ul>
+
+                    <p>
+                        <strong>Target Customers:</strong>
+                        People interested in improving their
+                        daily wellness habits.
+                    </p>
+
+                    <p class="note">
+                        Educational purposes only. This software
+                        does not provide medical diagnoses.
+                    </p>
+
+                    <div class="price">$14.99</div>
+
+                    <div class="price-note">
+                        Proposed one-time purchase
+                    </div>
+
+                    <span class="status">In Development</span>
+
+                </article>
+
+                <!-- Product 2 -->
+
+                <article class="card product">
+
+                    <div class="product-icon" aria-hidden="true">
+                        &#128218;
+                    </div>
+
+                    <h3>CoolBot Student</h3>
+
+                    <p>
+                        A learning and productivity assistant that
+                        helps students complete calculations,
+                        practice math, and organize assignments.
+                    </p>
+
+                    <div class="placeholder">
+                        Student software screenshot coming soon
+                    </div>
+
+                    <!-- Add your screenshot later:
+                    <img src="student.png"
+                         alt="CoolBot Student program demonstration">
+                    -->
+
+                    <strong>Main Features</strong>
+
+                    <ul>
+                        <li>Basic and advanced calculators</li>
+                        <li>Linear and quadratic equations</li>
+                        <li>Math quizzes</li>
+                        <li>Array and matrix calculations</li>
+                        <li>Assignment Priority Manager</li>
+                        <li>Motivation check</li>
+                    </ul>
+
+                    <p>
+                        <strong>Target Customers:</strong>
+                        High school and college students.
+                    </p>
+
+                    <div class="price">$12.99</div>
+
+                    <div class="price-note">
+                        Proposed one-time purchase
+                    </div>
+
+                    <span class="status">In Development</span>
+
+                </article>
+
+                <!-- Product 3 -->
+
+                <article class="card product">
+
+                    <div class="product-icon" aria-hidden="true">
+                        &#8644;
+                    </div>
+
+                    <h3>CoolBot Convert</h3>
+
+                    <p>
+                        A simple conversion tool that helps users
+                        convert currencies and units without
+                        switching between different applications.
+                    </p>
+
+                    <div class="placeholder">
+                        Conversion software screenshot coming soon
+                    </div>
+
+                    <!-- Add your screenshot later:
+                    <img src="convert.png"
+                         alt="CoolBot Convert program demonstration">
+                    -->
+
+                    <strong>Main Features</strong>
+
+                    <ul>
+                        <li>US dollars to euros</li>
+                        <li>US dollars to pesos</li>
+                        <li>US dollars to yen and rupees</li>
+                        <li>Kilometers to meters</li>
+                        <li>User-entered exchange rates</li>
+                    </ul>
+
+                    <p>
+                        <strong>Target Customers:</strong>
+                        Everyday users, students, and travelers.
+                    </p>
+
+                    <p class="note">
+                        Live currency exchange rates are not
+                        automatically provided.
+                    </p>
+
+                    <div class="price">$9.99</div>
+
+                    <div class="price-note">
+                        Proposed one-time purchase
+                    </div>
+
+                    <span class="status">In Development</span>
+
+                </article>
+
+            </div>
+
+            <p class="subtitle" style="margin-top: 30px;">
+                Our proposed business model uses one-time purchases
+                instead of monthly subscriptions. All prices are
+                for an educational business simulation.
+            </p>
+
+        </section>
+
+        <!-- 3. AI Customer Assistant -->
+
+        <section class="assistant" id="ai">
+
+            <h2 class="section-title">AI Customer Assistant</h2>
+
+            <p class="subtitle">
+                Get help learning about Assist Flow and our
+                software products.
+            </p>
+
+            <div class="assistant-panel">
+
+                <h3>Assist Flow AI Assistant</h3>
+
+                <div class="message">
+                    <strong>Example greeting:</strong>
+                    <p>
+                        Hello! Welcome to Assist Flow. I can help
+                        you learn about our software products,
+                        their features, pricing, and how to use them.
+                    </p>
+                </div>
+
+                <p>
+                    Our planned AI customer assistant will help
+                    customers find the right software product,
+                    answer common questions, and provide basic
+                    instructions.
+                </p>
+
+                <h4>Questions You Can Ask</h4>
+
+                <ol class="questions">
+                    <li>What is Assist Flow?</li>
+                    <li>What products does Assist Flow offer?</li>
+                    <li>Which product is best for students?</li>
+                    <li>How much does CoolBot Wellness cost?</li>
+                    <li>How do I use CoolBot Convert?</li>
+                </ol>
+
+                <span class="status">
+                    AI Assistant Coming Soon
+                </span>
+
+                <!-- Replace the status above with your AI link:
+                <a href="YOUR_AI_AGENT_LINK"
+                   class="button">
+                    Chat with Our AI Assistant
+                </a>
+                -->
+
+                <p class="note">
+                    AI-generated information may contain errors.
+                    Users should not provide private or sensitive
+                    information to the assistant.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- 4. Software Demo -->
+
+        <section id="demo">
+
+            <h2 class="section-title">Software Demo</h2>
+
+            <p class="subtitle">
+                Explore the development of CoolBot Version 3,
+                our menu-driven C++ virtual assistant.
+            </p>
+
+            <div class="grid">
+
+                <article class="card">
+                    <h3>126–130 Activities</h3>
+                    <p>
+                        Target number of programming exercises
+                        and challenges in Version 3.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>40 Vector Exercises</h3>
+                    <p>
+                        Planned vector activities covering data
+                        storage, searching, and calculations.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>20–30 Pointer Exercises</h3>
+                    <p>
+                        Planned pointer activities covering memory
+                        addresses and dynamic memory allocation.
+                    </p>
+                </article>
+
+            </div>
+
+            <!-- Draft 2 Menu Example -->
+
+            <div class="terminal">
+
+                <div class="terminal-title">
+                    CoolBot Console | Draft 2 Menu Example
+                </div>
+
+                <pre>
+====================================
+       VIRTUAL ASSISTANT CoolBot
+====================================
+
+Choose a category:
+
+1. Basic Calculator
+2. Advanced Calculator
+3. Games
+4. Arithmetic
+5. Conversions
+6. Transformations
+7. One-Dimensional Arrays
+8. Two-Dimensional Arrays
+9. Functions
+10. Classes and Objects
+11. Health and Wellness
+0. Exit
+
+Enter category number: _
+                </pre>
+
+            </div>
+
+            <p class="subtitle">
+                The menu above represents the previous version.
+                Version 3 is currently being expanded with new
+                programming exercises and features.
+            </p>
+
+            <div class="grid">
+
+                <article class="card">
+
+                    <h3>Vector Programming</h3>
+
+                    <div class="placeholder">
+                        Vector demonstration screenshot coming soon
+                    </div>
+
+                    <!--
+                    <img src="vector.png"
+                         alt="CoolBot vector programming output">
+                    -->
+
+                    <p>
+                        Vectors allow CoolBot to store and manage
+                        collections of data that can change in size.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Pointer Programming</h3>
+
+                    <div class="placeholder">
+                        Pointer demonstration screenshot coming soon
+                    </div>
+
+                    <!--
+                    <img src="pointer.png"
+                         alt="CoolBot pointer programming output">
+                    -->
+
+                    <p>
+                        Pointers allow CoolBot to access memory
+                        addresses and dynamically allocate memory.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Student Success Challenge</h3>
+
+                    <div class="placeholder">
+                        Student success demonstration coming soon
+                    </div>
+
+                    <!--
+                    <img src="challenge.png"
+                         alt="CoolBot student success challenge">
+                    -->
+
+                    <p>
+                        The Assignment Priority Manager is designed
+                        to help students decide which assignments
+                        to complete first based on difficulty
+                        and upcoming deadlines.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- 5. Contact and Services -->
+
+        <section class="contact" id="contact">
+
+            <h2 class="section-title">Contact and Services</h2>
+
+            <p class="subtitle">
+                Learn more about our company and customer support.
+            </p>
+
+            <div class="contact-box">
+
+                <h3>Company Information</h3>
+
+                <p>
+                    <strong>Company Name:</strong> Assist Flow
+                </p>
+
+                <p>
+                    <strong>Founder:</strong> Junhong Chen
+                </p>
+
+                <p>
+                    <strong>Location:</strong> Pennsylvania, USA
+                </p>
+
+                <p>
+                    <strong>Email (demonstration only):</strong>
+                    support@assistflow.example
+                </p>
+
+                <h3>Our Services</h3>
+
+                <ul>
+                    <li>Educational software development</li>
+                    <li>Student productivity tools</li>
+                    <li>Everyday calculation and conversion tools</li>
+                    <li>General wellness information tools</li>
+                    <li>AI customer assistance</li>
+                    <li>Software troubleshooting and support</li>
+                </ul>
+
+                <h3>Customer Support</h3>
+
+                <p>
+                    Customers will be able to use our AI assistant
+                    to learn about our products and receive basic
+                    software instructions.
+                </p>
+
+                <p class="note">
+                    Assist Flow is an educational software
+                    entrepreneurship project created for
+                    CMPSC 330. Products are not currently
+                    available for commercial purchase.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p><strong>Assist Flow</strong></p>
+
+        <p>Why Use Five Apps When One Can Help?</p>
+
+        <p>Copyright &copy; 2026 Assist Flow.</p>
+
+        <p>Student Software Entrepreneurship Project</p>
+
+    </footer>
+
 </body>
 </html>
